@@ -1,0 +1,50 @@
+/* My-sidebar column: a rewrite of the sidebar shell. The brand wordmark, the
+   New Session pill, and the collapse toggle live on the ui-shell topbar — this
+   column is pure navigation: the registrant browsing region on top, a
+   bottom-pinned foot. The rail (collapsed) keeps the same stack and renders
+   the navigation icon column only. */
+
+.root {
+  --dsh-sidebar-inline-padding: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px var(--dsh-sidebar-inline-padding);
+  box-sizing: border-box;
+  background: var(--dsw-specific-sidebar-fill);
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+}
+
+.root.rail {
+  padding: 12px 10px;
+}
+
+/* The browsing region fills the column between the top edge and the foot in
+   both states; its rail icon column rides the same slot. */
+.regionArea {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Footer actions stack above Settings in both sidebar widths. */
+.footArea {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.footerActions {
+  display: flex;
+  flex-direction: column;
+}
+
+.settingsArea {
+  display: flex;
+  flex-direction: column;
+}

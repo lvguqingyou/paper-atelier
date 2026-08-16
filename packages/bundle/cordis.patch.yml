@@ -1,0 +1,29 @@
+# The paper-atelier bundle patch: the shell rewrite layer over the official
+# dsh-web-app surface. Applied after dsh-web-app's patch; rows here override
+# official rows by id, with the profile's own cordis.patch.yml and any
+# --patch overlays still to come.
+#
+# A patch replaces the targeted row's whole `config`, so each row below
+# restates every key it owns.
+
+# ui-layout is displaced by the shell rewrite: 'root' is a single slot, so the
+# shell must be the sole occupant — the row stays listed but disabled. The
+# paper-atelier shell re-declares the four seats ui-layout owned
+# (sidebar/conversation/details/shell.overlay), re-provisions ctx.layout and
+# owns theme projection, so the reference registrants keep working.
+- id: ui-layout
+  name: '@deepseek-ai/dsh-client-ui-layout'
+  disabled: true
+
+# The reference sidebar stays disabled: the paper-atelier sidebar owns the
+# layout-owned 'sidebar' seat instead.
+- id: ui-sidebar
+  name: '@deepseek-ai/dsh-client-ui-sidebar'
+  disabled: true
+
+- insert:
+    - id: ui-shell
+      name: paper-atelier-ui-shell
+
+    - id: ui-my-sidebar
+      name: paper-atelier-ui-my-sidebar
